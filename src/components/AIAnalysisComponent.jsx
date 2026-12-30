@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FaBrain, FaChartLine, FaArrowUp, FaArrowDown, FaExclamationTriangle, FaLightbulb, FaBullseye, FaEye, FaCalendarAlt } from 'react-icons/fa';
 import { safeParseFloat } from '../utils/validation';
+import { formatINR } from '../utils/finance';
 
 const AIAnalysisComponent = ({ 
   transactions, 
@@ -18,13 +19,7 @@ const AIAnalysisComponent = ({
   const [manualMonthlyNet, setManualMonthlyNet] = useState('');
   const [useManualOverride, setUseManualOverride] = useState(false);
 
-  const formatCurrency = (amount) => {
-    const safeAmount = safeParseFloat(amount);
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD'
-    }).format(Math.abs(safeAmount));
-  };
+  const formatCurrency = (amount) => formatINR(Math.abs(safeParseFloat(amount)));
 
   useEffect(() => {
     if (transactions.length > 0) {
@@ -487,6 +482,11 @@ const AIAnalysisComponent = ({
           <FaBrain className="fs-1 text-muted mb-3" />
           <h5>AI Analysis</h5>
           <p className="text-muted">Add some transactions to get AI-powered insights about your financial health.</p>
+          <div className="alert alert-success mt-3 text-start">
+            <strong>Private by design:</strong> these insights are computed locally in
+            your browser from your own data. No financial data is sent anywhere or
+            shared with any external AI service — anonymous by design.
+          </div>
           <div className="alert alert-info mt-3">
             <h6>To get meaningful recommendations, please add:</h6>
             <ul className="text-start mb-0">
@@ -510,6 +510,12 @@ const AIAnalysisComponent = ({
             Analyzing {analysis.transactionCount} transactions for {currentYear}
           </small>
         </div>
+      </div>
+
+      <div className="alert alert-success">
+        <strong>Private by design:</strong> these insights are computed locally in your
+        browser from your own data. No financial data is sent anywhere or shared with
+        any external AI service — anonymous by design.
       </div>
 
       {/* Key Metrics */}
