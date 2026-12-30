@@ -13,7 +13,7 @@ import {
   ArcElement,
 } from "chart.js";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { FaSun, FaMoon, FaTrashAlt, FaChartLine, FaTable, FaCog, FaHome, FaCalendarAlt, FaBrain, FaFlask } from "react-icons/fa";
+import { FaSun, FaMoon, FaTrashAlt, FaChartLine, FaTable, FaCog, FaHome, FaCalendarAlt, FaBrain, FaClipboardList } from "react-icons/fa";
 import "./App.css";
 
 // Import new components
@@ -24,6 +24,7 @@ import AdvancedCharts from "./components/AdvancedCharts";
 import DataManager from "./components/DataManager";
 import RecurringTransactionManager from "./components/RecurringTransactionManager";
 import AIAnalysisComponent from "./components/AIAnalysisComponent";
+import PlannerBoard from "./components/PlannerBoard";
 // import ValidationDemo from "./components/ValidationDemo";
 import { AlertProvider } from "./components/AlertSystem";
 import { safeParseFloat } from "./utils/validation";
@@ -72,16 +73,23 @@ function App() {
   // Category management
   const [expenseCategories, setExpenseCategories] = useState(
     getStoredData("expenseCategories", [
-      { name: 'Housing', budgeted: 0, spent: 0 },
-      { name: 'Food & Dining', budgeted: 0, spent: 0 },
-      { name: 'Transportation', budgeted: 0, spent: 0 }
+      { name: 'Housing / Rent', budgeted: 0, spent: 0 },
+      { name: 'Groceries', budgeted: 0, spent: 0 },
+      { name: 'Fuel & Transport', budgeted: 0, spent: 0 },
+      { name: 'Dining', budgeted: 0, spent: 0 },
+      { name: 'Education', budgeted: 0, spent: 0 },
+      { name: 'Family Support', budgeted: 0, spent: 0 },
+      { name: 'Utilities', budgeted: 0, spent: 0 },
+      { name: 'Subscriptions', budgeted: 0, spent: 0 },
+      { name: 'Misc', budgeted: 0, spent: 0 }
     ])
   );
   
   const [incomeCategories, setIncomeCategories] = useState(
     getStoredData("incomeCategories", [
       { name: 'Salary', budgeted: 0, actual: 0 },
-      { name: 'Freelance', budgeted: 0, actual: 0 }
+      { name: 'Household Contribution', budgeted: 0, actual: 0 },
+      { name: 'Other Income', budgeted: 0, actual: 0 }
     ])
   );
 
@@ -188,13 +196,20 @@ function App() {
     setTransactions([]);
     setRecurringTransactions([]);
     setExpenseCategories([
-      { name: 'Housing', budgeted: 0, spent: 0 },
-      { name: 'Food & Dining', budgeted: 0, spent: 0 },
-      { name: 'Transportation', budgeted: 0, spent: 0 }
+      { name: 'Housing / Rent', budgeted: 0, spent: 0 },
+      { name: 'Groceries', budgeted: 0, spent: 0 },
+      { name: 'Fuel & Transport', budgeted: 0, spent: 0 },
+      { name: 'Dining', budgeted: 0, spent: 0 },
+      { name: 'Education', budgeted: 0, spent: 0 },
+      { name: 'Family Support', budgeted: 0, spent: 0 },
+      { name: 'Utilities', budgeted: 0, spent: 0 },
+      { name: 'Subscriptions', budgeted: 0, spent: 0 },
+      { name: 'Misc', budgeted: 0, spent: 0 }
     ]);
     setIncomeCategories([
       { name: 'Salary', budgeted: 0, actual: 0 },
-      { name: 'Freelance', budgeted: 0, actual: 0 }
+      { name: 'Household Contribution', budgeted: 0, actual: 0 },
+      { name: 'Other Income', budgeted: 0, actual: 0 }
     ]);
     setCurrentView('dashboard');
   };
@@ -206,6 +221,7 @@ function App() {
   // Navigation
   const navigationItems = [
     { id: 'dashboard', label: 'Dashboard', icon: <FaHome /> },
+    { id: 'planner', label: 'Planner', icon: <FaClipboardList /> },
     { id: 'recurring', label: 'Recurring', icon: <FaCalendarAlt /> },
     { id: 'transactions', label: 'Transactions', icon: <FaTable /> },
     { id: 'categories', label: 'Categories', icon: <FaCog /> },
@@ -230,6 +246,8 @@ function App() {
     switch (currentView) {
       case 'dashboard':
         return <Dashboard insights={insights} currentYear={currentYear} />;
+      case 'planner':
+        return <PlannerBoard />;
       case 'recurring':
         return (
           <RecurringTransactionManager
@@ -285,7 +303,7 @@ function App() {
             data={allData}
             onImport={handleDataImport}
             onReset={handleDataReset}
-            appVersion="3.0.0"
+            appVersion="3.2.0"
           />
         );
   // case 'validation':
@@ -306,7 +324,7 @@ function App() {
       <header className="d-flex justify-content-between align-items-center my-3 p-3 bg-light rounded">
         <div className="text-start">
           <h1 className="mb-0 text-start">Cash Flow (Beta)</h1>
-          <small className="text-muted">Advanced Financial Management v3.0 - Now with AI Analysis & Recurring Transactions</small>
+          <small className="text-muted">Advanced Financial Management v3.2 - Now with a monthly Planner, debt & closure goals</small>
         </div>
         <div className="d-flex align-items-center gap-3">
           <div className="d-flex align-items-center">
@@ -350,7 +368,7 @@ function App() {
       {/* Footer */}
       <footer className="text-center py-3 border-top mt-auto">
         <small className="text-muted">
-          Built with React, Chart.js & Bootstrap | Enhanced with AI-powered features | v3.0.0
+          Built with React, Chart.js & Bootstrap | Private, local-only insights | v3.2.0
         </small>
       </footer>
       </div>

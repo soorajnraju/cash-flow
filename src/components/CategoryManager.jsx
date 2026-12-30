@@ -1,27 +1,32 @@
-import React from 'react';
+import { formatINR } from '../utils/finance';
 
 const EXPENSE_CATEGORIES = [
-  'Housing',
-  'Food & Dining',
-  'Transportation',
+  'Housing / Rent',
+  'Groceries',
+  'Fuel & Transport',
+  'Dining',
+  'Education',
+  'Family Support',
+  'Utilities',
+  'Subscriptions',
   'Healthcare',
   'Entertainment',
   'Shopping',
-  'Education',
-  'Utilities',
   'Insurance',
   'Savings & Investments',
   'Debt Payments',
+  'Misc',
   'Other'
 ];
 
 const INCOME_CATEGORIES = [
   'Salary',
+  'Household Contribution',
   'Freelance',
   'Business',
   'Investments',
   'Rental',
-  'Other'
+  'Other Income'
 ];
 
 const CategoryManager = ({ 
@@ -105,9 +110,9 @@ const CategoryManager = ({
                       onChange={(e) => updateIncomeBudget(category.name, e.target.value)}
                     />
                   </td>
-                  <td>${category.actual.toFixed(2)}</td>
+                  <td>{formatINR(category.actual, { decimals: 2 })}</td>
                   <td className={category.actual >= category.budgeted ? 'text-success' : 'text-warning'}>
-                    ${(category.actual - category.budgeted).toFixed(2)}
+                    {formatINR(category.actual - category.budgeted, { decimals: 2 })}
                   </td>
                   <td>
                     <button 
@@ -163,9 +168,9 @@ const CategoryManager = ({
                       onChange={(e) => updateExpenseBudget(category.name, e.target.value)}
                     />
                   </td>
-                  <td>${category.spent.toFixed(2)}</td>
+                  <td>{formatINR(category.spent, { decimals: 2 })}</td>
                   <td className={category.budgeted - category.spent >= 0 ? 'text-success' : 'text-danger'}>
-                    ${(category.budgeted - category.spent).toFixed(2)}
+                    {formatINR(category.budgeted - category.spent, { decimals: 2 })}
                   </td>
                   <td>
                     <button 

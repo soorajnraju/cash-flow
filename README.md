@@ -4,6 +4,22 @@ Welcome to **Cash Flow (Beta)**! 🎉 This comprehensive financial management to
 
 ![Cash Flow (Beta)](https://cash-flow-poc-e200d9ef805c.herokuapp.com/assets/screen-1.png)
 
+## ✨ New in v3.2 — Planner, Debt & Closure Goals
+
+### 🗂️ **Monthly Planner Board**
+- Income sources plus fixed, variable, and savings allocations, each with an optional due day
+- Live allocation summary with the unallocated residual, and an over-allocation warning
+- Due-date timeline with cumulative outflow and an early-month "crunch" indicator
+- Planner-style default categories (rent, groceries, fuel, dining, education, family support, utilities, subscriptions, misc) and ₹ formatting with Indian digit grouping
+
+### 🎯 **Debt & Closure-Goal Simulator**
+- Track multiple loans (outstanding, rate, EMI, due day) and total EMI burden as a share of income
+- For loans that don't allow part-prepayment: simulate saving a fixed amount into a separate closure fund (with a delayed start, assumed fund return, and foreclosure charge) and find the month the fund overtakes the outstanding balance for a single-shot closure
+
+### 🔒 **Anonymous, Local-Only Insights**
+- Insights are computed locally in your browser from your own data — no financial data is sent anywhere or shared with any external AI service
+- Planner data is stored only in your browser's local storage, seeded with generic sample values you can edit
+
 ## ✨ New Features in v3.0
 
 ### 🏠 **Enhanced Dashboard**
@@ -104,6 +120,9 @@ npm run dev
 
 # Build for production
 npm run build
+
+# Run unit tests (finance utilities)
+npm test
 ```
 
 ## 📊 New Component Architecture
@@ -145,7 +164,6 @@ Special thanks to **GitHub Copilot** and **ChatGPT** for enabling rapid feature 
 - 📱 **Progressive Web App (PWA) support**
 - 🌐 **Cloud data synchronization**
 - 📧 **Email reporting**
-- 🎯 **Financial goals tracking**
 - 📊 **Advanced forecasting models**
 
 ## 🤝 Contribute
